@@ -16,4 +16,4 @@ Repositorio basado en [gutris1/segsmaker](https://github.com/gutris1/segsmaker) 
 
 ## Uso en Google Colab
 Sube este repositorio a GitHub y abre `colab/SD_WebUI_Multi.ipynb` usando:
-https://colab.research.google.com/github/TU_USUARIO/TU_REPO/blob/main/colab/SD_WebUI_Multi.ipynb
+https://colab.research.google.com/github/JonathanMartinezB/SDSS/blob/main/colab/SD_WebUI_Multi.ipynb
