@@ -1,0 +1,53 @@
+#@title Aplicar CSS responsivo para la galería de salida (user.css)
+import os, shutil
+
+ROOT = globals().get("ROOT", "/content/webui")
+css_path = os.path.join(ROOT, "user.css")
+
+if os.path.exists(css_path):
+    shutil.copy2(css_path, css_path + ".bak")
+    print(f"Backup guardado en: {css_path}.bak")
+
+CSS = """/* Layout responsivo para imagen generada en A1111 / ReForge */
+#txt2img_gallery_container,
+#img2img_gallery_container,
+#txt2img_gallery,
+#img2img_gallery {
+    width: 100% !important;
+    height: auto !important;
+    min-height: 360px !important;
+    max-height: none !important;
+}
+
+#txt2img_gallery .gallery-item,
+#img2img_gallery .gallery-item,
+#txt2img_gallery .preview,
+#img2img_gallery .preview {
+    width: 100% !important;
+    height: auto !important;
+    max-height: none !important;
+}
+
+#txt2img_gallery .preview img,
+#img2img_gallery .preview img,
+#txt2img_gallery .grid-container img,
+#img2img_gallery .grid-container img {
+    width: 100% !important;
+    height: auto !important;
+    max-height: 85vh !important;
+    object-fit: contain !important;
+}
+
+#txt2img_gallery .thumbnails img,
+#img2img_gallery .thumbnails img {
+    width: auto !important;
+    height: 64px !important;
+    object-fit: cover !important;
+}
+"""
+
+with open(css_path, "w", encoding="utf-8") as f:
+    f.write(CSS)
+
+print(f"Escrito: {css_path}")
+print("Reinicia launch.py (o pulsa Reload UI) y recarga el navegador con Ctrl+Shift+R.")
